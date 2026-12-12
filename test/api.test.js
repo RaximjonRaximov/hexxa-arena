@@ -21,6 +21,9 @@ test('health, maps and levels', async () => {
   assert.strictEqual(health.headers.get('x-content-type-options'), 'nosniff');
   assert.strictEqual(health.headers.get('x-powered-by'), null);
   assert.strictEqual((await health.json()).status, 'ok');
+  const missing = await fetch(base + '/api/not-real');
+  assert.strictEqual(missing.status, 404);
+  assert.deepStrictEqual(await missing.json(), { error: 'API endpoint not found' });
   assert.strictEqual((await get('/api/maps')).maps.length, 4);
   assert.deepStrictEqual((await get('/api/levels')).levels.map(l => l.elo), [900, 1200, 1500]);
 });
