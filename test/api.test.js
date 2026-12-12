@@ -21,6 +21,7 @@ test('health, maps and levels', async () => {
   assert.strictEqual(health.headers.get('x-content-type-options'), 'nosniff');
   assert.strictEqual(health.headers.get('x-frame-options'), 'DENY');
   assert.strictEqual(health.headers.get('referrer-policy'), 'no-referrer');
+  assert.strictEqual(health.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
   assert.strictEqual(health.headers.get('x-powered-by'), null);
   assert.strictEqual((await health.json()).status, 'ok');
   const missing = await fetch(base + '/api/not-real');
