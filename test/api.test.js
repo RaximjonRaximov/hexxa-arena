@@ -16,7 +16,9 @@ test.before(() => new Promise(r => { server = app.listen(0, () => { base = `http
 test.after(() => server.close());
 
 test('health, maps and levels', async () => {
-  assert.strictEqual((await get('/api/health')).status, 'ok');
+  const health = await fetch(base + '/api/health');
+  assert.strictEqual(health.headers.get('cache-control'), 'no-store');
+  assert.strictEqual((await health.json()).status, 'ok');
   assert.strictEqual((await get('/api/maps')).maps.length, 4);
   assert.deepStrictEqual((await get('/api/levels')).levels.map(l => l.elo), [900, 1200, 1500]);
 });

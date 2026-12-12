@@ -13,6 +13,7 @@ function createApp({ dataFile, now = () => Date.now() } = {}) {
   const db = store.data;
   const app = express();
   app.use(express.json({ limit: '50kb' }));
+  app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use(express.static(path.join(__dirname, 'public')));
 
   const view = g => {
