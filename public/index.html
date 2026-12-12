@@ -19,7 +19,7 @@
         <div class="bar"><div id="bar1"></div><div id="bar2"></div></div>
         <div class="side p2"><span class="dot"></span><b id="s2">0</b><small id="n2">AI</small></div>
       </div>
-      <div class="status" id="status">Set up a match to begin.</div>
+      <div class="status" id="status" role="status" aria-live="polite">Set up a match to begin.</div>
 
       <nav class="tabs" id="tabs"><button data-t="play" class="on">Play</button><button data-t="ranks">Ranks</button><button data-t="replays">Replays</button><button data-t="rules">Rules</button></nav>
 
@@ -51,13 +51,13 @@
           <li>Ranked games against the AI change your Elo rating (Easy 900 · Medium 1200 · Hard 1500).</li>
         </ul>
       </section>
-      <button class="sound" id="sound" title="Toggle sound">🔊</button>
+      <button class="sound" id="sound" title="Toggle sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
     </aside>
 
     <main>
-      <canvas id="board"></canvas>
+      <canvas id="board" role="img" aria-label="Hexxagon game board"></canvas>
       <div class="replay hidden" id="replay-bar">
-        <button class="btn" id="rp-play">▶</button>
+        <button class="btn" id="rp-play" aria-label="Play replay">▶</button>
         <input type="range" id="rp-slider" min="0" value="0" />
         <span id="rp-label">0/0</span>
         <button class="btn" id="rp-exit">✕ Exit replay</button>

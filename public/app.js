@@ -236,7 +236,7 @@ $('#replays').addEventListener('click', e => { const it = e.target.closest('.ite
 $('#rp-slider').oninput = e => seek(+e.target.value);
 $('#rp-play').onclick = () => { const rp = S.replay; if (rp.timer) { clearInterval(rp.timer); rp.timer = null; $('#rp-play').textContent = '▶'; return; } if (rp.i >= rp.states.length - 1) seek(0); $('#rp-play').textContent = '⏸'; rp.timer = setInterval(() => { if (rp.i >= rp.states.length - 1) { clearInterval(rp.timer); rp.timer = null; $('#rp-play').textContent = '▶'; return; } seek(rp.i + 1, true); }, 650); };
 $('#rp-exit').onclick = exitReplay;
-$('#sound').onclick = () => { S.sound = !S.sound; $('#sound').textContent = S.sound ? '🔊' : '🔇'; };
+$('#sound').onclick = () => { S.sound = !S.sound; $('#sound').textContent = S.sound ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', String(S.sound)); };
 window.addEventListener('resize', resize);
 
 // ---------- Boot ----------
