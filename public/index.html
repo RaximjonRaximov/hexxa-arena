@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexxa Arena — Hex Strategy vs AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⬢</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>⬢ HEXXA<span>ARENA</span></h1>
+      <p class="tag">Clone, jump, flip — conquer the hive.</p>
+
+      <div class="score">
+        <div class="side p1"><span class="dot"></span><b id="s1">0</b><small id="n1">You</small></div>
+        <div class="bar"><div id="bar1"></div><div id="bar2"></div></div>
+        <div class="side p2"><span class="dot"></span><b id="s2">0</b><small id="n2">AI</small></div>
+      </div>
+      <div class="status" id="status">Set up a match to begin.</div>
+
+      <nav class="tabs" id="tabs"><button data-t="play" class="on">Play</button><button data-t="ranks">Ranks</button><button data-t="replays">Replays</button><button data-t="rules">Rules</button></nav>
+
+      <section class="tab on" id="t-play">
+        <label>Mode</label>
+        <div class="seg" id="mode"><button data-v="ai" class="on">vs AI (ranked)</button><button data-v="local">Hot-seat</button></div>
+        <div id="ai-opts">
+          <label>Your name</label><input id="name" maxlength="20" placeholder="e.g. Raximjon" />
+          <label>AI level</label>
+          <div class="seg" id="level"><button data-v="easy">Easy</button><button data-v="medium" class="on">Medium</button><button data-v="hard">Hard</button></div>
+          <label>Your colour</label>
+          <div class="seg" id="color"><button data-v="1" class="on">🟠 First</button><button data-v="2">🔵 Second</button></div>
+        </div>
+        <label>Map</label><select id="map"></select>
+        <button class="btn primary" id="start">▶ Start match</button>
+        <div class="row"><button class="btn" id="hint">💡 Hint</button><button class="btn" id="undo">↶ Undo</button><button class="btn danger" id="resign">🏳 Resign</button></div>
+        <label>Move log</label><ol class="log" id="log"></ol>
+      </section>
+      <section class="tab" id="t-ranks"><table class="table" id="ranks"></table><div class="muted" id="stats"></div></section>
+      <section class="tab" id="t-replays"><div id="replays" class="list"></div></section>
+      <section class="tab" id="t-rules">
+        <ul class="rules">
+          <li>Pick one of your pieces, then a highlighted cell.</li>
+          <li><b class="g">Green</b> (distance 1) = <b>clone</b>: a new piece appears and the original stays.</li>
+          <li><b class="y">Yellow</b> (distance 2) = <b>jump</b>: the piece moves and leaves its old cell empty.</li>
+          <li>Every enemy piece touching the landing cell <b>flips</b> to your colour.</li>
+          <li>If a player has no legal move, the opponent takes all remaining empty cells.</li>
+          <li>The game ends when the board is full or one colour is wiped out. Most pieces wins.</li>
+          <li>Ranked games against the AI change your Elo rating (Easy 900 · Medium 1200 · Hard 1500).</li>
+        </ul>
+      </section>
+      <button class="sound" id="sound" title="Toggle sound">🔊</button>
+    </aside>
+
+    <main>
+      <canvas id="board"></canvas>
+      <div class="replay hidden" id="replay-bar">
+        <button class="btn" id="rp-play">▶</button>
+        <input type="range" id="rp-slider" min="0" value="0" />
+        <span id="rp-label">0/0</span>
+        <button class="btn" id="rp-exit">✕ Exit replay</button>
+      </div>
+      <div class="banner hidden" id="banner"><h2 id="banner-title"></h2><p id="banner-sub"></p><button class="btn primary" id="again">Play again</button></div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

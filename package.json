@@ -1,0 +1,12 @@
+{
+  "name": "hexxa-arena",
+  "version": "1.0.0",
+  "description": "Hexxagon-style hex strategy game: HTML5 Canvas frontend, alpha-beta AI, server-validated matches, replays and Elo leaderboard (Node.js/Express)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "keywords": ["game", "hexxagon", "canvas", "minimax", "alpha-beta", "express", "strategy"],
+  "author": "Raximjon Raximov",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}
