@@ -19,6 +19,8 @@ test('health, maps and levels', async () => {
   const health = await fetch(base + '/api/health');
   assert.strictEqual(health.headers.get('cache-control'), 'no-store');
   assert.strictEqual(health.headers.get('x-content-type-options'), 'nosniff');
+  assert.strictEqual(health.headers.get('x-frame-options'), 'DENY');
+  assert.strictEqual(health.headers.get('referrer-policy'), 'no-referrer');
   assert.strictEqual(health.headers.get('x-powered-by'), null);
   assert.strictEqual((await health.json()).status, 'ok');
   const missing = await fetch(base + '/api/not-real');
