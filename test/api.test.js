@@ -30,6 +30,9 @@ test('validates new game input', async () => {
   assert.strictEqual((await post('/api/games', { name: 'Ali', level: 'god' })).status, 400);
   assert.strictEqual((await post('/api/games', { name: 'Ali', map: 'moon' })).status, 400);
   assert.strictEqual((await post('/api/games', { name: '<script>' })).status, 400);
+  const malformed = await fetch(base + '/api/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"name":' });
+  assert.strictEqual(malformed.status, 400);
+  assert.deepStrictEqual(await malformed.json(), { error: 'invalid JSON body' });
 });
 
 test('AI opens when the human plays second', async () => {

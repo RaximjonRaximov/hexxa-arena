@@ -122,6 +122,11 @@ function createApp({ dataFile, now = () => Date.now() } = {}) {
     res.json({ ...db.totals, players: Object.keys(db.players).length, byLevel });
   });
 
+  app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && err.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid JSON body' });
+    next(err);
+  });
+
   app.locals.flush = () => store.flush();
   return app;
 }
