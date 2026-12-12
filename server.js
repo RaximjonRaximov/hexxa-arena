@@ -12,6 +12,8 @@ function createApp({ dataFile, now = () => Date.now() } = {}) {
   const store = createStore(dataFile, { games: {}, players: {}, totals: { games: 0, finished: 0, moves: 0 } });
   const db = store.data;
   const app = express();
+  app.disable('x-powered-by');
+  app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
   app.use(express.json({ limit: '50kb' }));
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use(express.static(path.join(__dirname, 'public')));
