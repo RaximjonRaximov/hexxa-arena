@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Hexxagon-style hex strategy game: HTML5 Canvas frontend, alpha-beta AI, server-validated matches, replays and Elo leaderboard (Node.js/Express)",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js", "lint": "node --check server.js && node --check public/app.js && node --check public/engine.js && node --check src/store.js", "build": "npm run lint" },
   "keywords": ["game", "hexxagon", "canvas", "minimax", "alpha-beta", "express", "strategy"],
   "author": "Raximjon Raximov",
   "license": "MIT",

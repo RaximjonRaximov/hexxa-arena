@@ -30,7 +30,9 @@
 git clone https://github.com/RaximjonRaximov/hexxa-arena.git
 cd hexxa-arena
 npm install
+npm run lint
 npm test
+npm run build
 npm start            # → http://localhost:3000
 ```
 
