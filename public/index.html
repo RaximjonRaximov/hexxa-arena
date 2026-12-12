@@ -21,24 +21,24 @@
       </div>
       <div class="status" id="status" role="status" aria-live="polite">Set up a match to begin.</div>
 
-      <nav class="tabs" id="tabs"><button data-t="play" class="on">Play</button><button data-t="ranks">Ranks</button><button data-t="replays">Replays</button><button data-t="rules">Rules</button></nav>
+      <nav class="tabs" id="tabs" aria-label="Game sections"><button data-t="play" class="on" aria-selected="true">Play</button><button data-t="ranks" aria-selected="false">Ranks</button><button data-t="replays" aria-selected="false">Replays</button><button data-t="rules" aria-selected="false">Rules</button></nav>
 
       <section class="tab on" id="t-play">
         <label>Mode</label>
         <div class="seg" id="mode"><button data-v="ai" class="on">vs AI (ranked)</button><button data-v="local">Hot-seat</button></div>
         <div id="ai-opts">
-          <label>Your name</label><input id="name" maxlength="20" placeholder="e.g. Raximjon" />
+          <label for="name">Your name</label><input id="name" maxlength="20" placeholder="e.g. Raximjon" autocomplete="nickname" />
           <label>AI level</label>
           <div class="seg" id="level"><button data-v="easy">Easy</button><button data-v="medium" class="on">Medium</button><button data-v="hard">Hard</button></div>
           <label>Your colour</label>
           <div class="seg" id="color"><button data-v="1" class="on">🟠 First</button><button data-v="2">🔵 Second</button></div>
         </div>
-        <label>Map</label><select id="map"></select>
+        <label for="map">Map</label><select id="map"></select>
         <button class="btn primary" id="start">▶ Start match</button>
         <div class="row"><button class="btn" id="hint">💡 Hint</button><button class="btn" id="undo">↶ Undo</button><button class="btn danger" id="resign">🏳 Resign</button></div>
         <label>Move log</label><ol class="log" id="log"></ol>
       </section>
-      <section class="tab" id="t-ranks"><table class="table" id="ranks"></table><div class="muted" id="stats"></div></section>
+      <section class="tab" id="t-ranks"><table class="table" id="ranks"><caption class="sr-only">Player rankings</caption></table><div class="muted" id="stats"></div></section>
       <section class="tab" id="t-replays"><div id="replays" class="list"></div></section>
       <section class="tab" id="t-rules">
         <ul class="rules">

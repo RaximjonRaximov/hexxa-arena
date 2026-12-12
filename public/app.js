@@ -226,7 +226,7 @@ const seg = (sel, cb) => $(sel).addEventListener('click', e => { const b = e.tar
 seg('#mode', v => { S.mode = v; $('#ai-opts').classList.toggle('hidden', v !== 'ai'); });
 seg('#level', v => { S.level = v; });
 seg('#color', v => { S.color = +v; });
-$('#tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + t)); if (t === 'ranks') loadRanks(); if (t === 'replays') loadReplays(); });
+$('#tabs').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; document.querySelectorAll('#tabs button').forEach(b => { const active = b.dataset.t === t; b.classList.toggle('on', active); b.setAttribute('aria-selected', String(active)); }); document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + t)); if (t === 'ranks') loadRanks(); if (t === 'replays') loadReplays(); });
 $('#start').onclick = start; $('#again').onclick = start;
 $('#map').onchange = () => { if (!S.game && S.mode === 'local' && S.history.length <= 1) start(); };
 $('#hint').onclick = async () => { try { S.hint = await api(`/api/games/${S.game.id}/hint`); toast(`Try ${S.hint.jump ? 'jumping' : 'cloning'} ${S.hint.from} → ${S.hint.to}`); } catch (e) { toast('⚠ ' + e.message); } };
