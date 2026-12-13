@@ -110,6 +110,7 @@ function renderHud() {
   $('#bar1').style.width = (sc[1] / total * 100) + '%'; $('#bar2').style.width = (sc[2] / total * 100) + '%';
   $('#n1').textContent = S.names[1]; $('#n2').textContent = S.names[2];
   const status = $('#status');
+  status.setAttribute('aria-busy', String(S.busy));
   if (S.replay) status.textContent = `Replay · move ${S.replay.i}/${S.replay.states.length - 1}`;
   else if (st.over) status.innerHTML = st.winner ? `<b style="color:${COLORS[st.winner]}">${esc(S.names[st.winner])}</b> wins ${Math.max(sc[1], sc[2])}–${Math.min(sc[1], sc[2])}${st.forfeit ? ' (opponent had no moves)' : ''}` : `Draw ${sc[1]}–${sc[2]}`;
   else if (S.busy) status.textContent = '🤖 AI is thinking…';
