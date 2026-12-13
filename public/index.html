@@ -58,8 +58,8 @@
       <canvas id="board" role="img" aria-label="Hexxagon game board"></canvas>
       <div class="replay hidden" id="replay-bar">
         <button class="btn" id="rp-play" aria-label="Play replay">▶</button>
-        <input type="range" id="rp-slider" min="0" value="0" />
-        <span id="rp-label">0/0</span>
+        <input type="range" id="rp-slider" min="0" value="0" aria-label="Replay position" aria-valuetext="Move 0 of 0" />
+        <span id="rp-label" aria-hidden="true">0/0</span>
         <button class="btn" id="rp-exit">✕ Exit replay</button>
       </div>
       <div class="banner hidden" id="banner" role="status" aria-live="polite"><h2 id="banner-title"></h2><p id="banner-sub"></p><button class="btn primary" id="again">Play again</button></div>

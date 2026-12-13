@@ -219,7 +219,7 @@ async function openReplay(id) {
   $('#rp-slider').max = S.replay.states.length - 1;
   resize(); seek(0);
 }
-function seek(i, animate = false) { const rp = S.replay; rp.i = i; $('#rp-slider').value = i; $('#rp-label').textContent = `${i}/${rp.states.length - 1}`; S.state = rp.states[i]; if (animate && S.state.last) animateMove(S.state.last); renderHud(); }
+function seek(i, animate = false) { const rp = S.replay; rp.i = i; $('#rp-slider').value = i; $('#rp-slider').setAttribute('aria-valuetext', `Move ${i} of ${rp.states.length - 1}`); $('#rp-label').textContent = `${i}/${rp.states.length - 1}`; S.state = rp.states[i]; if (animate && S.state.last) animateMove(S.state.last); renderHud(); }
 function exitReplay() { if (!S.replay) return; clearInterval(S.replay.timer); S.replay = null; $('#replay-bar').classList.add('hidden'); if (S.history.length) S.state = S.history[S.history.length - 1]; resize(); renderHud(); }
 
 // ---------- Controls ----------
