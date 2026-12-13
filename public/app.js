@@ -223,7 +223,7 @@ function seek(i, animate = false) { const rp = S.replay; rp.i = i; $('#rp-slider
 function exitReplay() { if (!S.replay) return; clearInterval(S.replay.timer); S.replay = null; $('#replay-bar').classList.add('hidden'); if (S.history.length) S.state = S.history[S.history.length - 1]; resize(); renderHud(); }
 
 // ---------- Controls ----------
-const seg = (sel, cb) => $(sel).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(sel).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+const seg = (sel, cb) => $(sel).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(sel).querySelectorAll('button').forEach(x => { const active = x === b; x.classList.toggle('on', active); x.setAttribute('aria-pressed', String(active)); }); cb(b.dataset.v); });
 seg('#mode', v => { S.mode = v; $('#ai-opts').classList.toggle('hidden', v !== 'ai'); });
 seg('#level', v => { S.level = v; });
 seg('#color', v => { S.color = +v; });
