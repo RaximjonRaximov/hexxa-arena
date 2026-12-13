@@ -21,9 +21,9 @@
       </div>
       <div class="status" id="status" role="status" aria-live="polite">Set up a match to begin.</div>
 
-      <nav class="tabs" id="tabs" aria-label="Game sections"><button data-t="play" class="on" aria-selected="true">Play</button><button data-t="ranks" aria-selected="false">Ranks</button><button data-t="replays" aria-selected="false">Replays</button><button data-t="rules" aria-selected="false">Rules</button></nav>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Game sections"><button id="tab-play" data-t="play" role="tab" aria-controls="t-play" class="on" aria-selected="true">Play</button><button id="tab-ranks" data-t="ranks" role="tab" aria-controls="t-ranks" aria-selected="false">Ranks</button><button id="tab-replays" data-t="replays" role="tab" aria-controls="t-replays" aria-selected="false">Replays</button><button id="tab-rules" data-t="rules" role="tab" aria-controls="t-rules" aria-selected="false">Rules</button></nav>
 
-      <section class="tab on" id="t-play">
+      <section class="tab on" id="t-play" role="tabpanel" aria-labelledby="tab-play">
         <label>Mode</label>
         <div class="seg" id="mode"><button data-v="ai" class="on">vs AI (ranked)</button><button data-v="local">Hot-seat</button></div>
         <div id="ai-opts">
@@ -38,9 +38,9 @@
         <div class="row"><button class="btn" id="hint">💡 Hint</button><button class="btn" id="undo">↶ Undo</button><button class="btn danger" id="resign">🏳 Resign</button></div>
         <label>Move log</label><ol class="log" id="log"></ol>
       </section>
-      <section class="tab" id="t-ranks"><table class="table" id="ranks"><caption class="sr-only">Player rankings</caption></table><div class="muted" id="stats"></div></section>
-      <section class="tab" id="t-replays"><div id="replays" class="list"></div></section>
-      <section class="tab" id="t-rules">
+      <section class="tab" id="t-ranks" role="tabpanel" aria-labelledby="tab-ranks"><table class="table" id="ranks"><caption class="sr-only">Player rankings</caption></table><div class="muted" id="stats"></div></section>
+      <section class="tab" id="t-replays" role="tabpanel" aria-labelledby="tab-replays"><div id="replays" class="list"></div></section>
+      <section class="tab" id="t-rules" role="tabpanel" aria-labelledby="tab-rules">
         <ul class="rules">
           <li>Pick one of your pieces, then a highlighted cell.</li>
           <li><b class="g">Green</b> (distance 1) = <b>clone</b>: a new piece appears and the original stays.</li>
