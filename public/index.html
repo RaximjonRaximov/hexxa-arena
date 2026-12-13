@@ -62,10 +62,10 @@
         <span id="rp-label">0/0</span>
         <button class="btn" id="rp-exit">✕ Exit replay</button>
       </div>
-      <div class="banner hidden" id="banner"><h2 id="banner-title"></h2><p id="banner-sub"></p><button class="btn primary" id="again">Play again</button></div>
+      <div class="banner hidden" id="banner" role="status" aria-live="polite"><h2 id="banner-title"></h2><p id="banner-sub"></p><button class="btn primary" id="again">Play again</button></div>
     </main>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="engine.js"></script>
   <script src="app.js"></script>
 </body>
