@@ -25,13 +25,13 @@
 
       <section class="tab on" id="t-play" role="tabpanel" aria-labelledby="tab-play">
         <label>Mode</label>
-        <div class="seg" id="mode"><button data-v="ai" class="on">vs AI (ranked)</button><button data-v="local">Hot-seat</button></div>
+        <div class="seg" id="mode" role="group" aria-label="Game mode"><button data-v="ai" class="on">vs AI (ranked)</button><button data-v="local">Hot-seat</button></div>
         <div id="ai-opts">
           <label for="name">Your name</label><input id="name" maxlength="20" placeholder="e.g. Raximjon" autocomplete="nickname" />
           <label>AI level</label>
-          <div class="seg" id="level"><button data-v="easy">Easy</button><button data-v="medium" class="on">Medium</button><button data-v="hard">Hard</button></div>
+          <div class="seg" id="level" role="group" aria-label="AI level"><button data-v="easy">Easy</button><button data-v="medium" class="on">Medium</button><button data-v="hard">Hard</button></div>
           <label>Your colour</label>
-          <div class="seg" id="color"><button data-v="1" class="on">🟠 First</button><button data-v="2">🔵 Second</button></div>
+          <div class="seg" id="color" role="group" aria-label="Your colour"><button data-v="1" class="on">🟠 First</button><button data-v="2">🔵 Second</button></div>
         </div>
         <label for="map">Map</label><select id="map"></select>
         <button class="btn primary" id="start">▶ Start match</button>
