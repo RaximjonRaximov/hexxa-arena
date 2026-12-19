@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
+const { version } = require('./package.json');
 const H = require('./public/engine');
 const { createStore } = require('./src/store');
 
@@ -49,7 +50,7 @@ function createApp({ dataFile, now = () => Date.now() } = {}) {
     return ai;
   }
 
-  app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'hexxa-arena', games: Object.keys(db.games).length }));
+  app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'hexxa-arena', version, games: Object.keys(db.games).length }));
   app.get('/api/maps', (req, res) => res.json({ maps: Object.entries(H.MAPS).map(([id, m]) => { const s = H.createState(id); return { id, name: m.name, radius: m.radius, cells: Object.keys(s.cells).length, holes: m.holes.length }; }) }));
   app.get('/api/levels', (req, res) => res.json({ levels: Object.entries(H.LEVELS).map(([id, l]) => ({ id, depth: l.depth, elo: AI_ELO[id] })) }));
 

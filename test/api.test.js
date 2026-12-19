@@ -23,7 +23,9 @@ test('health, maps and levels', async () => {
   assert.strictEqual(health.headers.get('referrer-policy'), 'no-referrer');
   assert.strictEqual(health.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
   assert.strictEqual(health.headers.get('x-powered-by'), null);
-  assert.strictEqual((await health.json()).status, 'ok');
+  const healthBody = await health.json();
+  assert.strictEqual(healthBody.status, 'ok');
+  assert.strictEqual(healthBody.version, require('../package.json').version);
   const missing = await fetch(base + '/api/not-real');
   assert.strictEqual(missing.status, 404);
   assert.deepStrictEqual(await missing.json(), { error: 'API endpoint not found' });
