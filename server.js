@@ -50,7 +50,7 @@ function createApp({ dataFile, now = () => Date.now() } = {}) {
     return ai;
   }
 
-  app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'hexxa-arena', version, games: Object.keys(db.games).length }));
+  app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'hexxa-arena', version, uptime: Math.floor(process.uptime()), games: Object.keys(db.games).length }));
   app.get('/api/maps', (req, res) => res.json({ maps: Object.entries(H.MAPS).map(([id, m]) => { const s = H.createState(id); return { id, name: m.name, radius: m.radius, cells: Object.keys(s.cells).length, holes: m.holes.length }; }) }));
   app.get('/api/levels', (req, res) => res.json({ levels: Object.entries(H.LEVELS).map(([id, l]) => ({ id, depth: l.depth, elo: AI_ELO[id] })) }));
 

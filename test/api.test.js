@@ -27,6 +27,7 @@ test('health, maps and levels', async () => {
   const healthBody = await health.json();
   assert.strictEqual(healthBody.status, 'ok');
   assert.strictEqual(healthBody.version, require('../package.json').version);
+  assert.ok(Number.isInteger(healthBody.uptime) && healthBody.uptime >= 0);
   const missing = await fetch(base + '/api/not-real');
   assert.strictEqual(missing.status, 404);
   assert.deepStrictEqual(await missing.json(), { error: 'API endpoint not found' });
