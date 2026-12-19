@@ -22,6 +22,7 @@ test('health, maps and levels', async () => {
   assert.strictEqual(health.headers.get('x-frame-options'), 'DENY');
   assert.strictEqual(health.headers.get('referrer-policy'), 'no-referrer');
   assert.strictEqual(health.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+  assert.match(health.headers.get('x-request-id'), /^[0-9a-f-]{36}$/);
   assert.strictEqual(health.headers.get('x-powered-by'), null);
   const healthBody = await health.json();
   assert.strictEqual(healthBody.status, 'ok');
